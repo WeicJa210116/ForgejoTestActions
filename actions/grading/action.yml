@@ -1,11 +1,11 @@
 outputs:
   points:
     description: Points returned by the grading script
-    value: "${{ steps.test-json.outputs.points }}"
+    value: "${{ steps.grading.outputs.points }}"
 
 runs:
   using: composite
   steps:
-    - id: test-json
+    - id: grading
       run: node < "$FORGEJO_ACTION_PATH/index.ts"
       shell: bash
