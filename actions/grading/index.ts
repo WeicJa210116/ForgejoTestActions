@@ -7,12 +7,36 @@ async function run() {
     const atheneBaseUrl = (
         process.env.ATHENE_BASE_URL?.trim() || "https://athene-forgejo.gametec-live.com"
     ).replace(/\/+$/, "");
-    const repoId = process.env.GITHUB_REPOSITORY_ID ?? process.env.FORGEJO_REPOSITORY_ID;
+    let repoId = process.env.GITHUB_REPOSITORY_ID || process.env.FORGEJO_REPOSITORY_ID;
     if (!atheneBaseUrl) {
         throw new Error("ATHENE_BASE_URL is required");
     }
     if (!repoId) {
-        throw new Error("Forgejo did not provide the repository ID");
+        const repository = process.env.GITHUB_REPOSITORY || process.env.FORGEJO_REPOSITORY;
+        const apiUrl = process.env.FORGEJO_API_URL || process.env.GITHUB_API_URL;
+        const apiToken = process.env.FORGEJO_TOKEN || process.env.GITHUB_TOKEN;
+        if (!repository || !apiUrl || !apiToken) {
+            throw new Error("Forgejo did not provide a repository ID or the API details needed to look it up");
+        }
+
+        const repositoryParts = repository.split("/");
+        if (repositoryParts.length !== 2 || repositoryParts.some(part => !part)) {
+            throw new Error(`Invalid Forgejo repository name: ${repository}`);
+        }
+
+        const repositoryResponse = await fetch(
+            `${apiUrl.replace(/\/+$/, "")}/repos/${repositoryParts.map(encodeURIComponent).join("/")}`,
+            { headers: { Authorization: `token ${apiToken}` } },
+        );
+        if (!repositoryResponse.ok) {
+            throw new Error(`Failed to look up Forgejo repository (HTTP ${repositoryResponse.status})`);
+        }
+
+        const repositoryData = await repositoryResponse.json();
+        if (!Number.isSafeInteger(repositoryData.id)) {
+            throw new Error("Forgejo repository lookup did not return a valid ID");
+        }
+        repoId = String(repositoryData.id);
     }
 
     // Read the endpoint URL provided to the action for requesting an OIDC token.

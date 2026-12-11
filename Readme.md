@@ -14,5 +14,7 @@ The grading action loads repository configuration from
 token. The action defaults `ATHENE_BASE_URL` to
 `https://athene-forgejo.gametec-live.com/`; override it with the
 `athene-base-url` action input when needed. Forgejo must provide
-`ACTIONS_ID_TOKEN_REQUEST_URL`, `ACTIONS_ID_TOKEN_REQUEST_TOKEN`, and a
-repository ID (`GITHUB_REPOSITORY_ID` or `FORGEJO_REPOSITORY_ID`).
+`ACTIONS_ID_TOKEN_REQUEST_URL` and `ACTIONS_ID_TOKEN_REQUEST_TOKEN`. If it
+does not provide a repository ID (`GITHUB_REPOSITORY_ID` or
+`FORGEJO_REPOSITORY_ID`), the action looks it up using the repository name,
+Forgejo API URL, and workflow token.
