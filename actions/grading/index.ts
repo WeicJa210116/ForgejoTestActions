@@ -64,7 +64,9 @@ async function run() {
     const response = await fetch(`${atheneBaseUrl}/api/autograding/config/${repoId}`, {
         headers: { Authorization: `Bearer ${idToken}` },
     });
-    if (!response.ok) throw new Error("Failed to fetch autograding config");
+    if (!response.ok) {
+        throw new Error(`Failed to fetch autograding config (HTTP ${response.status})`);
+    }
 
     const testJson = await response.json();
 

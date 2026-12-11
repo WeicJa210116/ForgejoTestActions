@@ -13,12 +13,13 @@ The grading action loads repository configuration from
 `$ATHENE_BASE_URL/api/autograding/config/$GITHUB_REPOSITORY_ID` using an OIDC
 token. The action defaults `ATHENE_BASE_URL` to
 `https://athene-forgejo.gametec-live.com/`; override it with the
-`athene-base-url` action input when needed. Enable OIDC for the calling job:
+`athene-base-url` action input when needed. Enable OIDC at the workflow level:
 
 ```yaml
+enable-openid-connect: true
+
 jobs:
   grade:
-    enable-openid-connect: true
     steps:
       - uses: ...
 ```
