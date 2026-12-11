@@ -44,7 +44,7 @@ async function run() {
     // Read the short-lived bearer token used to authenticate the OIDC request.
     const requestToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
     if (!requestUrl || !requestToken) {
-        throw new Error("Forgejo did not provide OIDC request credentials");
+        throw new Error("OIDC credentials are unavailable; set enable-openid-connect: true on the workflow or job");
     }
 
     const url = new URL(requestUrl);
