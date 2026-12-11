@@ -4,7 +4,9 @@ const { spawnSync } = require("node:child_process");
 const { basename, join } = require("node:path");
 
 async function run() {
-    const atheneBaseUrl = process.env.ATHENE_BASE_URL;
+    const atheneBaseUrl = (
+        process.env.ATHENE_BASE_URL?.trim() || "https://athene-forgejo.gametec-live.com"
+    ).replace(/\/+$/, "");
     const repoId = process.env.GITHUB_REPOSITORY_ID ?? process.env.FORGEJO_REPOSITORY_ID;
     if (!atheneBaseUrl) {
         throw new Error("ATHENE_BASE_URL is required");
