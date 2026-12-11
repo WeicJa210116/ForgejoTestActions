@@ -13,7 +13,9 @@ async function run() {
         throw new Error("Forgejo did not provide the repository ID");
     }
 
+    // Read the endpoint URL provided to the action for requesting an OIDC token.
     const requestUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+    // Read the short-lived bearer token used to authenticate the OIDC request.
     const requestToken = process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
     if (!requestUrl || !requestToken) {
         throw new Error("Forgejo did not provide OIDC request credentials");
@@ -27,6 +29,7 @@ async function run() {
     });
     if (!tokenResponse.ok) throw new Error("OIDC token request failed");
 
+    // Extract the OIDC token returned by the token endpoint.
     const { value: idToken } = await tokenResponse.json();
     if (typeof idToken !== "string" || !idToken) {
         throw new Error("OIDC token response did not contain a token");

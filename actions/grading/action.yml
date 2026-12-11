@@ -1,3 +1,9 @@
+inputs:
+  athene-base-url:
+    description: Base URL of the Athene API
+    required: false
+    default: https://athene-forgejo.gametec-live.com/
+
 outputs:
   points:
     description: Points returned by the grading script
@@ -7,5 +13,7 @@ runs:
   using: composite
   steps:
     - id: grading
+      env:
+        ATHENE_BASE_URL: https://athene-forgejo.gametec-live.com/
       run: node < "$FORGEJO_ACTION_PATH/index.ts"
       shell: bash
