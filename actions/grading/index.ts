@@ -65,7 +65,7 @@ async function run() {
         headers: { Authorization: `Bearer ${idToken}` },
     });
     if (!response.ok) {
-        throw new Error(`Failed to fetch autograding config (HTTP ${response.status})`);
+        throw new Error(`Failed to fetch autograding config for repository ${repoId} (HTTP ${response.status})`);
     }
 
     const testJson = await response.json();
